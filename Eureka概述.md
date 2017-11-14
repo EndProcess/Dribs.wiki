@@ -1,4 +1,3 @@
-# Eureka概述
 ## Eureka是什么？
 Eureka是基于REST（Representational State Transfer）服务，主要以AWS云服务为支撑，提供服务发现并实现负载均衡和故障转移。我们称此服务为Eureka服务。Eureka提供了Java客户端组件，Eureka Client，简化与服务端的交互。客户端内置了基于round-robin实现的简单负载均衡。在Netflix，为Eureka提供更为复杂的负载均衡方案进行封装，以达到高可用，它提供基于流量、资源利用率以及出错状态的加权负载均衡。
 ## Eureka出世背景？
