@@ -1,3 +1,7 @@
+如何查看Java GC日志
+
+### 如何生成GC日志文件
+
 为了理解GC日志，首先需要生成一份。使用下面启动参数让JVM打印出详细的GC日志：
 
 ```xml
@@ -45,35 +49,33 @@
 3. `GC` – 用来区分(distinguish)是 Minor GC 还是 Full GC 的标志(Flag). 这里的 `GC` 表明本次发生的是 Minor GC
 
 
-4. `Allocation Failure` – 引起垃圾回收的原因. 本次GC是因为年轻代中没有任何合适的区域能够存放需要分配的数据结构而触发的
+1. `Allocation Failure` – 引起垃圾回收的原因. 本次GC是因为年轻代中没有任何合适的区域能够存放需要分配的数据结构而触发的
 
 
-5. `DefNew` – 使用的垃圾收集器的名字. `DefNew` 这个名字代表的是: 单线程(single-threaded), 采用标记复制(mark-copy)算法的, 使整个JVM暂停运行(stop-the-world)的年轻代(Young generation) 垃圾收集器(garbage collector)
+1. `DefNew` – 使用的垃圾收集器的名字. `DefNew` 这个名字代表的是: 单线程(single-threaded), 采用标记复制(mark-copy)算法的, 使整个JVM暂停运行(stop-the-world)的年轻代(Young generation) 垃圾收集器(garbage collector)
 
 
-6. `629119K->69888K` – 在本次垃圾收集之前和之后的年轻代内存使用情况(Usage)
+1. `629119K->69888K` – 在本次垃圾收集之前和之后的年轻代内存使用情况(Usage)
 
 
-7. `(629120K)` – 年轻代的总的大小(Total size)
+1. `(629120K)` – 年轻代的总的大小(Total size)
 
-8. `1619346K->1273247K` – 在本次垃圾收集之前和之后整个堆内存的使用情况(Total used heap)
+2. `1619346K->1273247K` – 在本次垃圾收集之前和之后整个堆内存的使用情况(Total used heap)
 
 
-9. `(2027264K)` – 总可用堆内存(Total available heap)
+1. `(2027264K)` – 总可用堆内存(Total available heap)
 
 
 10. `0.0585007 secs` – GC事件的持续时间(Duration),单位是秒
 
 
-11. `[Times: user=0.06 sys=0.00, real=0.06 secs]` – GC事件的持续时间,通过多种分类来进行衡量: 
+1. `[Times: user=0.06 sys=0.00, real=0.06 secs]` – GC事件的持续时间,通过多种分类来进行衡量: 
     **user** – 此次垃圾回收, 垃圾收集线程消耗的所有CPU时间(Total CPU time)
 
     **sys** – 操作系统调用(OS call) 以及等待系统事件的时间(waiting for system event)
 
     **real** – 应用程序暂停的时间(Clock time). 由于串行垃圾收集器(Serial Garbage Collector)只会使用单个线程, 所以 real time 等于 user 以及 system time 的总和
 
-    ​
+   ![img](https://community.jaspersoft.com/sites/default/files/images/anatomy-gc-log-3.png)
 
-    ![img](https://community.jaspersoft.com/sites/default/files/images/anatomy-gc-log-3.png)
-
-    ​
+   ​
