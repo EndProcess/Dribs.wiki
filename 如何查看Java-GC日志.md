@@ -1,7 +1,3 @@
-如何查看Java GC日志
-
-### 如何生成GC日志文件
-
 为了理解GC日志，首先需要生成一份。使用下面启动参数让JVM打印出详细的GC日志：
 
 ```xml
@@ -38,9 +34,11 @@
 
 上面GC日志暴露出JVM中的一些信息，这个日志片段中发生了**2**次垃圾回收事件`(Garbage Collection events)`。其中一次回收的是年轻代`(Young generation)`，而第二次回收处理的是整个堆内存。下面解读第一次GC事件，发生在年轻代的垃圾回收GC`(Minor GC)`:
 
-`2015-05-26T14:45:37.987-0200`**1**:`151.126`**2**:[`GC`**3**(`Allocation Failure`**4**)
-151.126: [`DefNew`**5**:`629119K->69888K`**6**`(629120K)`**7**
-, 0.0584157 secs]    `1619346K->1273247K`**8**`(2027264K)`**9**,`0.0585007 secs`**10**]`[Times: user=0.06 sys=0.00, real=0.06 secs]`**11**
+`2015-05-26T14:45:37.987-0200`[^ **1**]:`151.126`[^ **2**]:[`GC`[^ **3**]
+
+(`Allocation Failure`[^ **4**])
+151.126: [`DefNew`[^ **5**]:`629119K->69888K`[^ **6**]`(629120K)`[^ **7**]
+, 0.0584157 secs]    `1619346K->1273247K`[^ **8**]`(2027264K)`[^ **9**],`0.0585007 secs`[^ **10**]]`[Times: user=0.06 sys=0.00, real=0.06 secs]`[^ **11**]
 
 1. `2015-05-26T14:45:37.987-0200` – GC事件(GC event)开始的时间点
 
@@ -76,6 +74,4 @@
 
     **real** – 应用程序暂停的时间(Clock time). 由于串行垃圾收集器(Serial Garbage Collector)只会使用单个线程, 所以 real time 等于 user 以及 system time 的总和
 
-   ![img](https://community.jaspersoft.com/sites/default/files/images/anatomy-gc-log-3.png)
-
-   ​
+      ![img](https://community.jaspersoft.com/sites/default/files/images/anatomy-gc-log-3.png)
