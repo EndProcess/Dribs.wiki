@@ -66,6 +66,7 @@
 
 
 1. `[Times: user=0.06 sys=0.00, real=0.06 secs]` – GC事件的持续时间,通过多种分类来进行衡量: 
+    
     **user** – 此次垃圾回收, 垃圾收集线程消耗的所有CPU时间(Total CPU time)
 
     **sys** – 操作系统调用(OS call) 以及等待系统事件的时间(waiting for system event)
