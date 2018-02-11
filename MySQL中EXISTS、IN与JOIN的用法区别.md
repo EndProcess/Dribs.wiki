@@ -19,7 +19,7 @@ EXISTS、IN与JOIN，都可以用来实现形如“查询A表中在（或不在�
 
 # 实践
 
-随着业务的发展，数据量越来越大，我们会发现mysql的 EXISTS 与 INNER JION 和 NOT EXISTS 与 LEFT JOIN 性能差别惊人。
+随着业务的发展，数据量越来越大，我们会发现 mysql 的 EXISTS 与 INNER JION 和 NOT EXISTS 与 LEFT JOIN 性能差别惊人。
 
 例如我们一般在做数据插入时，想插入不重复的数据，或者盘点数据在一个表，另一个表否有存在相同的数据会用 NOT EXISTS 和 EXISTS ：
 
