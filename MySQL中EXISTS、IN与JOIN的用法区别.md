@@ -15,7 +15,7 @@ EXISTS、IN 与 JOIN，都可以用来实现形如“查询A表中在（或不�
 
     NOT EXISTS <= LEFT JOIN <= NOT IN
 
-但是如果两个表中一个较小，一个较大，则子查询表大的用 EXISTS，子查询表小的用 IN，因为 IN 是把外表和内表作 hash 连接，而 EXISTS 是对外表作 loop 循环，每次 loop 循环再对内表进行查询。而无论那个表大，用 NOT EXISTS 都比 NOT IN 要快。这是因为如果查询语句使用了 NOT IN 那么内外表都进行全表扫描，没有用到索引；而 NOT IN 的子查询依然能用到表上的索引。
+但是如果两个表中一个较小，一个较大，则子查询表大的用 EXISTS，子查询表小的用 IN，因为 IN 是把外表和内表作 hash 连接，而 EXISTS 是对外表作 loop 循环，每次 loop 循环再对内表进行查询。而无论那个表大，用 NOT EXISTS 都比 NOT IN 要快。这是因为如果查询语句使用了 NOT IN 那么内外表都进行全表扫描，没有用到索引；而 NOT EXISTS 的子查询依然能用到表上的索引。
 
 # 实践
 
