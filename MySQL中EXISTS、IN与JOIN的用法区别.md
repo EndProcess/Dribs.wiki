@@ -23,7 +23,8 @@ EXISTS、IN与JOIN，都可以用来实现形如“查询A表中在（或不在�
 
 例如我们一般在做数据插入时，想插入不重复的数据，或者盘点数据在一个表，另一个表否有存在相同的数据会用 NOT EXISTS 和 EXISTS ：
 
-    insert into t1(a1) select b1 from t2 where not exists(select 1 from t1 where t1.id = t2.r_id);
+    insert into t1(a1) 
+        select b1 from t2 where not exists(select 1 from t1 where t1.id = t2.r_id);
 
 如果t1的数据量很大时，性能会非常慢。经过实践，用以下方法能提高很多。
 
